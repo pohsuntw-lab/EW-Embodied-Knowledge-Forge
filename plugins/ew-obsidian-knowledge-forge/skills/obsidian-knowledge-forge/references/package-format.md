@@ -22,7 +22,7 @@ Requirements:
 - No `.obsidian` directory, credentials, temporary files, absolute paths, or executables.
 - All durable notes use the knowledge schema and valid wikilinks.
 - Both usage guides are required and must name the generated Vault.
-- Prefer Markdown-only packages when the user already owns the binary sources.
+- Include every admitted original document under `90-Originals/<source_id>/`, with its linked full-text Markdown under `90-Sources/<source_id>/` and the source-file manifest under `00-Home/`. Apply the original-files contract and existing enterprise routing.
 
 The ZIP itself is not opened by Obsidian. The user first extracts it and then opens the resulting top-level folder as a Vault. No Obsidian community plugin is required.
 

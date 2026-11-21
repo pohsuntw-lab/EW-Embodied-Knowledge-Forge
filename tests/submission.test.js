@@ -9,7 +9,7 @@ const skill = fs.readFileSync(path.join(pluginRoot, "skills", "obsidian-knowledg
 const enterpriseSkill = fs.readFileSync(path.join(pluginRoot, "skills", "enterprise-secure-knowledge-forge", "SKILL.md"), "utf8");
 const tests = fs.readFileSync(path.join(root, "submission", "TEST_CASES.md"), "utf8");
 
-assert.equal(manifest.version, "0.7.1");
+assert.equal(manifest.version, "0.7.2");
 assert.equal(manifest.interface.defaultPrompt.length, 3);
 assert.match(manifest.interface.defaultPrompt[0], /Obsidian/);
 assert.match(manifest.interface.defaultPrompt[1], /FORGE-CHECKPOINT/);

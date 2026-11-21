@@ -10,6 +10,8 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+from validate_source_files import ORIGINALS
+
 
 REQUIRED = {
     "knowledge_id",
@@ -68,13 +70,16 @@ def resolve_link(root: Path, target: str, known_paths: set[str]) -> bool:
     if normalized in known_paths or normalized + ".md" in known_paths:
         return True
     name = Path(target).name
-    return any(root.rglob(name)) or any(root.rglob(name + ".md"))
+    return any(
+        candidate.relative_to(root).parts[0] != ORIGINALS
+        for pattern in (name, name + ".md") for candidate in root.rglob(pattern)
+    )
 
 
 def validate(root: Path, known_paths: set[str] | None = None) -> dict:
     errors: list[dict] = []
     warnings: list[dict] = []
-    notes = sorted(root.rglob("*.md"))
+    notes = sorted(note for note in root.rglob("*.md") if note.relative_to(root).parts[0] != ORIGINALS)
     known_paths = known_paths or set()
     identities: defaultdict[str, list[str]] = defaultdict(list)
     managed = 0

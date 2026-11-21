@@ -18,6 +18,12 @@ The new `mcp-knowledge-forge` skill bundles a versioned schema, synthetic exampl
 
 第三方塊是知識資料產製入口；JSON 並非 MCP 通用標準，後端須依本契約匯入、建立索引並執行權限。尚未核准的內容保留供覆核，不列入正式檢索索引。舊版 Obsidian 操作說明如下，原功能保留。
 
+## Obsidian document exports in v0.7.2
+
+Each admitted document is included as unchanged original bytes, with linked unabridged Markdown for Obsidian search. Long documents can use sequential Markdown parts. The ZIP builder verifies original file hashes and links.
+
+每份獲准匯入的文件都會收錄原始檔案及可搜尋的完整 Markdown。長文件可以分檔，打包前會驗證原件雜湊與連結。
+
 ## English
 
 ### Default workflow in v0.4.0

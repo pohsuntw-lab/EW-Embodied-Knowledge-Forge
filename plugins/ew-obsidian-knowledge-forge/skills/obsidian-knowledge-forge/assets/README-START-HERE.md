@@ -6,7 +6,7 @@ This folder is a standard Obsidian Vault. No community plugin is required.
 2. In Obsidian, choose **Open folder as vault**.
 3. Select the extracted `{{VAULT_NAME}}` folder.
 4. Open the project home or hub note under `00-Home` or `00-首頁`.
-5. Use Graph view to explore the linked knowledge.
+5. Use Search to find full-text Markdown and Graph view to explore related notes. Open the original file from the full-text note. Originals are under `90-Originals/`.
 
 On iPhone or iPad, move this extracted folder into `On My iPhone/Obsidian` or `iCloud Drive/Obsidian` before opening it as a Vault.
 

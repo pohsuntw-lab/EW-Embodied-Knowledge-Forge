@@ -4,7 +4,7 @@ Use this standard for every document corpus or long conversation unless the user
 
 ## User-selected compression level
 
-Obtain one explicit choice before file generation:
+For document sources, apply zero condensation. Preserve all readable content, including repetitions, and verify coverage by page, section, or sheet. These choices apply to chat-only batches:
 
 | Level | Target reduction | Intended result |
 | --- | ---: | --- |
@@ -39,7 +39,7 @@ A package fails validation when any of these is true:
 4. A note asserts a conclusion while dropping the source's conditions, exceptions, evidence, or uncertainty.
 5. Source coverage is below 100% without an explicit user-approved exclusion.
 
-For sources longer than roughly 1,500 words, prefer one full-text source note plus linked semantic notes. Full text is an evidence layer; semantic notes are the reusable knowledge layer. Include both when feasible.
+For long document sources, use a complete source note or sequential full-text parts plus linked semantic notes. Full text is an evidence layer; semantic notes are the reusable knowledge layer. Include both when feasible.
 
 ## Large corpus volumes
 

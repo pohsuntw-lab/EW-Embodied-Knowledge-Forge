@@ -26,7 +26,7 @@ On first invocation, ask only which path the user wants:
 2. **Continue an existing project forge** — ask for `FORGE-CHECKPOINT.md` and the next source batch.
 3. **Forge only this conversation or these files** — create one standalone Vault ZIP.
 
-After the user chooses, ask for exactly one compression level:
+When document files are included, apply zero reduction to every document. For chat-only batches, after the user chooses, ask for exactly one compression level:
 
 - **A — Full preservation (recommended), 0–10% reduction**
 - **B — Balanced organization, 20–35% reduction**
@@ -57,7 +57,7 @@ Use standalone mode for one visible conversation or a bounded set of files that 
 
 Default to complete knowledge, not outline-only output. Removing noise must not remove definitions, reasoning, procedures, requirements, conditions, exceptions, roles, evidence, examples, metrics, decisions, limitations, disputes, or open questions.
 
-Read [completeness-standard.md](references/completeness-standard.md) whenever sources or long conversations are forged.
+Read [completeness-standard.md](references/completeness-standard.md) whenever sources or long conversations are forged. For every Vault ZIP read and apply [original-files.md](references/original-files.md). Each admitted file requires its unchanged original bytes, unabridged full-text Markdown, and links from every full-text part to the original. Write topic summaries separately.
 
 - Register every selected source before synthesis.
 - Preserve a readable source note or a complete set of substantive notes for every processed source.
@@ -87,7 +87,7 @@ For every batch:
 4. Update progress and source status.
 5. Validate the staging tree with `scripts/validate_graph.py`; for Part01 and later, pass the last checkpoint with `--checkpoint` so links to earlier volumes can be verified.
 6. Validate the checkpoint with `scripts/validate_checkpoint.py`.
-7. Build the ZIP with `scripts/build_vault_zip.py` and run its integrity check.
+7. Build the ZIP with `scripts/build_vault_zip.py` and the source-file manifest. Check coverage against the intake register and report the original file, full-text notes, and verification status for each source.
 8. Deliver both the incremental ZIP and updated `FORGE-CHECKPOINT.md`.
 
 Never package `.obsidian`, credentials, temporary files, executable payloads, unrelated source files, or absolute local paths.

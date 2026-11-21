@@ -31,7 +31,7 @@ Prefer semantic boundaries over exact token estimates:
 - up to three medium related sources per batch;
 - several short files only when they form one coherent topic.
 
-If one source is too large, split it by stable section boundaries and assign child IDs such as `DOC-004-A` and `DOC-004-B`. Record the parent relationship. Do not cut through a table, procedure, decision trail, or quoted evidence block.
+If a document is too large for one pass, transcribe it in sequential sections under one source ID. Preserve complete tables and procedures. Deliver the original and all full-text parts together once ready. Chat-only sources may still use separate batch source IDs.
 
 Do not reload earlier source bodies merely to maintain continuity. Use stable IDs, existing note paths, the checkpoint, and short hub summaries.
 
@@ -40,7 +40,7 @@ Do not reload earlier source bodies merely to maintain continuity. Use stable ID
 For the selected batch:
 
 1. Confirm source IDs and the next volume number.
-2. Create readable source notes under `90-Sources/<source_id>/` when allowed and useful.
+2. For files, stage the unchanged original and linked full-text Markdown, write the part-specific source-file manifest, and reconcile it with selected IDs. For chat, preserve the visible transcript or the supplied export.
 3. Create substantive semantic notes in topic folders.
 4. Link every durable note upward to the project hub or a confirmed area hub.
 5. Update `00-Home/Source Register.md` and `00-Home/Forge Progress.md` inside the volume.

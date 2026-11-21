@@ -1,5 +1,10 @@
 # Changelog / 更新紀錄
 
+## 0.7.2 — 2026-11-21
+
+- Include admitted originals and unabridged, searchable Markdown in the same Obsidian Vault ZIP.
+- Check per-volume manifests, original SHA-256 and links from each full-text note.
+
 ## 0.7.1 — 2026-11-02
 
 - Shorten bilingual conversation starters to satisfy the Platform 128-character limit.
