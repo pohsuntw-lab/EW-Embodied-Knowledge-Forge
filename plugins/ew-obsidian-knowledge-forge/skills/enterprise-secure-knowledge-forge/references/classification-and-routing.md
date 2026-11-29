@@ -1,8 +1,10 @@
 # Classification and routing
 
-## Boundary question
+## Private-by-default processing / 私人知識預設
 
-Ask whether source body content is already visible in the current chat before asking anything about the content itself. If visible, mark it `already-visible`; the skill cannot reverse that disclosure.
+A request to forge supplied ordinary personal or internal documents authorizes processing for that task, not public disclosure, model training, or ownership transfer. Do not require a P0 declaration. Default ordinary nonpublic documents to P1, private requester audience, cloud-approved for this task unless a concrete policy restriction or sensitive indicator exists. Record this as a task-level assumption, not verified enterprise policy. Respect stated training opt-out; do not claim to inspect settings or guarantee zero retention. Ask only when a concrete risk, authority dispute, or explicit enterprise restriction requires a decision. P2/P3 restrictions remain for genuinely sensitive material; never downgrade to bypass them. Publication and shared retrieval approval remain separate. Never send private source content to GitHub or external destinations without authorization.
+
+一般私人或內部文件直接鍛造，不要求宣告公開。處理授權不等於訓練、公開或權利移轉。預設 P1、僅請求者可用；有具體敏感風險或企業限制才詢問。保留來源、權利歸屬及候選審核；不得保證零留存。
 
 ## Classification guide
 
@@ -34,12 +36,12 @@ Do not call a derivative anonymous when re-identification remains possible. Pref
 
 Use `blocked` if any of these are unresolved:
 
-- source owner or processing authority;
+- source owner or processing authority, when concretely disputed;
 - class;
 - intended audience;
-- enterprise-approved AI environment;
+- enterprise-approved AI environment, when explicit enterprise policy requires it;
 - required sanitization evidence;
-- required human reviewer.
+- required human reviewer for publication, not private candidate creation.
 
 Do not ask the user to reveal protected content to help decide whether revealing it is safe. Ask for metadata or route to a local reviewer.
 
