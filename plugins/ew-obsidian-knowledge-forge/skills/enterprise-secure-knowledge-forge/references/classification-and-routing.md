@@ -1,45 +1,13 @@
-# Classification and routing
+# Privacy-first classification and routing
 
-## Boundary question
+Default to private candidate delivery. Public distribution, task processing and model training are separate permissions. Never ask users to declare private knowledge public. Respect platform data controls without claiming to verify them. No zero-retention or DLP guarantee.
 
-Ask whether source body content is already visible in the current chat before asking anything about the content itself. If visible, mark it `already-visible`; the skill cannot reverse that disclosure.
+| Class | Route |
+| --- | --- |
+| P0 Public | Authorized cloud or local |
+| P1 Internal | Authorized cloud or local |
+| P2 Confidential | Cloud if applicable policy permits; sanitized or local otherwise |
+| P3 Restricted | Local or specifically approved secure handling; never solicit credentials |
+| Unknown | Private candidate processing for ordinary supplied sources; investigate concrete high-risk indicators |
 
-## Classification guide
-
-| Class | Indicators | Default route |
-| --- | --- | --- |
-| P0 Public | Already approved for public distribution | `cloud-approved` or `local-only` |
-| P1 Internal | Routine internal process or training material without sensitive identifiers or competitive detail | Enterprise-approved AI or `local-only` |
-| P2 Confidential | Customer/supplier identity, quote, cost, contract, operational parameter, non-public architecture, source code, detailed incident data | `cloud-sanitized` or `local-only` |
-| P3 Restricted | Password, token, private key, regulated personal data, critical recipe, crown-jewel know-how, unpublished patent disclosure, security exploit detail | `local-only` |
-
-When indicators span classes, use the highest class. Customer policy may raise a class or prohibit a route. Never lower a class merely to finish the task.
-
-## Sanitized derivative
-
-A P2 cloud derivative must be prepared outside the cloud chat. Remove or locally tokenize identifiers and unnecessary exact values while preserving the relationships needed for reasoning. The rehydration map remains in the enterprise environment and is never included in prompts, manifests, checkpoints, or ZIPs.
-
-Record:
-
-- original source ID, without embedding protected content;
-- sanitization operator or system, if supplied;
-- sanitization time, if supplied;
-- method category;
-- derivative hash, when available;
-- residual-risk reviewer and decision, when supplied.
-
-Do not call a derivative anonymous when re-identification remains possible. Prefer `sanitized` or `tokenized`.
-
-## Route decision
-
-Use `blocked` if any of these are unresolved:
-
-- source owner or processing authority;
-- class;
-- intended audience;
-- enterprise-approved AI environment;
-- required sanitization evidence;
-- required human reviewer.
-
-Do not ask the user to reveal protected content to help decide whether revealing it is safe. Ask for metadata or route to a local reviewer.
-
+Record already-visible when content is supplied. Do not claim retroactive protection. A task request authorizes processing within its scope, not training or publication. Preserve unknown metadata; do not invent owners, approvals or public status. Block cloud processing when explicit policy prohibits it or concrete high-risk restrictions remain unresolved. Keep sanitization maps local. Publication requires separate named approval. Retain existing schema and validator restrictions until tested; never falsify classification or route to pass validation.
