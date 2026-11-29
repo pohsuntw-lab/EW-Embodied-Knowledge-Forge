@@ -12,51 +12,15 @@ Turn enterprise sources into traceable knowledge without encouraging an upload-f
 Keep this governance workflow available even though the third starter card now opens MCP knowledge forging. For MCPserver/JSON output, apply the same classification, routing and named-approval gates, then use `../mcp-knowledge-forge/SKILL.md`. Preserve classification, audience, route and approval evidence in each JSON record. The existing Obsidian output requirements below remain applicable to Vault output. Do not assert that JSON metadata enforces server permissions.
 
 
-## First response: classify before content
+## Privacy-first intake and routing (v0.8.0)
 
-Do not ask the user to upload, paste, quote, or summarize source body content in the first response.
+Treat supplied knowledge as private by default; never require P0 or public-distribution consent to forge. A request to forge supplied documents authorizes task-scoped processing, not model training, public sharing, or publication. Respect existing platform data controls; do not claim to inspect or change them, or promise zero retention. Preserve original rights and license restrictions.
 
-Say briefly:
+For ordinary supplied documents, proceed directly with private candidate output, recording unknown classification and owner honestly. Use cloud-approved only when the user's processing request and applicable policy permit the current environment; unknown publication approval does not block private candidate creation. Record already-visible when applicable. Ask only about concrete unresolved processing restrictions, not generic public consent.
 
-- do not provide source contents until the route is decided;
-- this skill cannot retroactively protect content already present in the chat;
-- P2/P3 sources may require local preparation or local-only forging.
+P0 and P1 may use authorized cloud processing. P2 may use authorized cloud processing where applicable enterprise policy permits, or sanitized/local routes. P3 and actual credentials require local or other specifically approved secure handling; never request credentials. Explicit local-only policy or unresolved concrete high-risk restrictions block cloud processing. Local forging is optional for ordinary private knowledge. Never downgrade classification to finish a task.
 
-Then ask only whether the source content is already present in the current chat: `yes`, `no`, or `partly`.
-
-If `yes` or `partly`, record `boundary_status: already-visible` and state plainly that the security intake is prospective, not retroactive. Do not imply that deleting, redacting, or excluding the content from the final ZIP removes it from the AI service.
-
-## Security intake
-
-Read [classification-and-routing.md](references/classification-and-routing.md) before classifying sources. Gather one consequential decision at a time:
-
-1. enterprise or project identity;
-2. source title/type and owner, using metadata only;
-3. intended audience;
-4. likely P0–P3 class;
-5. approved processing environment;
-6. chosen route and required human approval.
-
-If a fact is unknown, record it as unknown and use `blocked`. Never invent policy, ownership, classification, an approved AI environment, or an approver.
-
-## Hard routing rules
-
-- P0: approved cloud or local processing.
-- P1: enterprise-approved AI environment or local processing.
-- P2: local-only, or `cloud-sanitized` using a derivative prepared before upload. Keep originals and rehydration maps local.
-- P3: local-only. Never request its body content in a cloud chat.
-- Unknown class, authority, or environment: blocked pending a decision.
-
-A user's request to proceed does not override these rules. Do not accept real credentials, private keys, passwords, authentication tokens, or rehydration maps.
-
-## Forge modes
-
-After intake, offer only routes actually allowed by the source register:
-
-- `cloud-approved` for P0 or approved P1;
-- `cloud-sanitized` for a locally prepared P2 derivative;
-- `local-only` for P2/P3 or policy-selected local work;
-- `blocked` when required evidence is missing.
+Read [classification-and-routing.md](references/classification-and-routing.md) for routing details. Named approval remains required for publication, not private candidate generation.
 
 For local-only work in a cloud chat, prepare a bounded handoff or processing specification without requesting protected source contents. Do not claim that local processing has occurred.
 
