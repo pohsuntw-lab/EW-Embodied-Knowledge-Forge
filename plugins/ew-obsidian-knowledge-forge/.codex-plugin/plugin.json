@@ -25,7 +25,7 @@
     "developerName": "Embodied Worker Co., Ltd.",
     "displayName": "EW_knowledge_forge",
     "logo": "./assets/embodied-worker-logo.png",
-    "longDescription": "EW Knowledge Forge preserves Obsidian project forging and checkpoint continuation, and adds document-to-JSON knowledge forging for MCP servers as the third entry. PDF, Word, Markdown, text and other supported sources become structured records with separate summaries, full text, source locations, relations, legal extensions and governance metadata. Bundled validation and packaging prepare files for server integration; they do not deploy or connect a server. Enterprise classification and approval apply to either output path. / EW 知識鍛造保留 Obsidian 專案鍛造與檢查點續作，第三個入口新增 MCPserver 知識鍛造。支援將 PDF、Word、Markdown、文字等可讀取來源鍛造成結構化 JSON，分開保存摘要、全文、來源位置、關聯、法規擴充與治理資訊，並附驗證及打包程式。產出供後端整合的文件，不代表已部署或連接 MCPserver。企業分級與核准仍適用於兩種輸出。",
+    "longDescription": "EW Knowledge Forge preserves Obsidian project forging and checkpoint continuation, and adds document-to-JSON knowledge forging for MCP servers as the third entry. PDF, Word, Markdown, text and other supported sources become structured records with separate summaries, full text, source locations, relations, legal extensions and governance metadata. Bundled validation and packaging prepare files for server integration; they do not deploy or connect a server. Enterprise classification and approval apply to either output path. / EW 知識鍛造保留 Obsidian 專案鍛造與檢查點續作，第三個入口新增 MCPserver 知識鍛造。支援將 PDF、Word、Markdown、文字等可讀取來源鍛造成結構化 JSON，分開保存摘要、全文、來源位置、關聯、法規擴充與治理資訊，並附驗證及打包程式。產出供後端整合的文件，不代表已部署或連接 MCPserver。企業分級與核准仍適用於兩種輸出。 Private-by-default forging; processing is not training or publication consent. 私人知識預設，不強制宣告公開。",
     "privacyPolicyURL": "https://www.embodiedworker.com/privacy",
     "shortDescription": "Governed knowledge forging",
     "termsOfServiceURL": "https://www.embodiedworker.com/terms",
@@ -46,5 +46,5 @@
   "license": "Proprietary",
   "name": "ew-obsidian-knowledge-forge",
   "skills": "./skills/",
-  "version": "0.7.2"
+  "version": "0.8.0"
 }
