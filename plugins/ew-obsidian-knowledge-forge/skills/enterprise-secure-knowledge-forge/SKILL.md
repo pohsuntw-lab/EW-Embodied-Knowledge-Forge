@@ -12,40 +12,19 @@ Turn enterprise sources into traceable knowledge without encouraging an upload-f
 Keep this governance workflow available even though the third starter card now opens MCP knowledge forging. For MCPserver/JSON output, apply the same classification, routing and named-approval gates, then use `../mcp-knowledge-forge/SKILL.md`. Preserve classification, audience, route and approval evidence in each JSON record. The existing Obsidian output requirements below remain applicable to Vault output. Do not assert that JSON metadata enforces server permissions.
 
 
-## First response: classify before content
+## Private-by-default processing / 私人知識預設
 
-Do not ask the user to upload, paste, quote, or summarize source body content in the first response.
+A request to forge supplied ordinary personal or internal documents authorizes processing for that task, not public disclosure, model training, or ownership transfer. Do not require a P0 declaration. Default ordinary nonpublic documents to P1, private requester audience, cloud-approved for this task unless a concrete policy restriction or sensitive indicator exists. Record this as a task-level assumption, not verified enterprise policy. Respect stated training opt-out; do not claim to inspect settings or guarantee zero retention. Ask only when a concrete risk, authority dispute, or explicit enterprise restriction requires a decision. P2/P3 restrictions remain for genuinely sensitive material; never downgrade to bypass them. Publication and shared retrieval approval remain separate. Never send private source content to GitHub or external destinations without authorization.
 
-Say briefly:
-
-- do not provide source contents until the route is decided;
-- this skill cannot retroactively protect content already present in the chat;
-- P2/P3 sources may require local preparation or local-only forging.
-
-Then ask only whether the source content is already present in the current chat: `yes`, `no`, or `partly`.
-
-If `yes` or `partly`, record `boundary_status: already-visible` and state plainly that the security intake is prospective, not retroactive. Do not imply that deleting, redacting, or excluding the content from the final ZIP removes it from the AI service.
-
-## Security intake
-
-Read [classification-and-routing.md](references/classification-and-routing.md) before classifying sources. Gather one consequential decision at a time:
-
-1. enterprise or project identity;
-2. source title/type and owner, using metadata only;
-3. intended audience;
-4. likely P0–P3 class;
-5. approved processing environment;
-6. chosen route and required human approval.
-
-If a fact is unknown, record it as unknown and use `blocked`. Never invent policy, ownership, classification, an approved AI environment, or an approver.
+一般私人或內部文件直接鍛造，不要求宣告公開。處理授權不等於訓練、公開或權利移轉。預設 P1、僅請求者可用；有具體敏感風險或企業限制才詢問。保留來源、權利歸屬及候選審核；不得保證零留存。
 
 ## Hard routing rules
 
 - P0: approved cloud or local processing.
-- P1: enterprise-approved AI environment or local processing.
+- P1: current cloud environment for ordinary authorized private tasks unless enterprise policy restricts it; local processing optional.
 - P2: local-only, or `cloud-sanitized` using a derivative prepared before upload. Keep originals and rehydration maps local.
 - P3: local-only. Never request its body content in a cloud chat.
-- Unknown class, authority, or environment: blocked pending a decision.
+- Concrete unresolved sensitive risk or authority dispute: blocked pending a decision; ordinary private candidate processing is not blocked.
 
 A user's request to proceed does not override these rules. Do not accept real credentials, private keys, passwords, authentication tokens, or rehydration maps.
 
@@ -53,7 +32,7 @@ A user's request to proceed does not override these rules. Do not accept real cr
 
 After intake, offer only routes actually allowed by the source register:
 
-- `cloud-approved` for P0 or approved P1;
+- `cloud-approved` for P0 or ordinary task-authorized P1;
 - `cloud-sanitized` for a locally prepared P2 derivative;
 - `local-only` for P2/P3 or policy-selected local work;
 - `blocked` when required evidence is missing.
