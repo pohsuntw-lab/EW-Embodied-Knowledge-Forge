@@ -1,0 +1,74 @@
+{
+  "format": "ew-mcp-knowledge",
+  "schema_version": "2.0.0",
+  "knowledge_base_id": "demo-kb",
+  "sources": [
+    {
+      "source_id": "SRC-001",
+      "title": "Synthetic text only",
+      "filename": "synthetic-no-figures.pdf",
+      "media_type": "application/pdf",
+      "extraction_status": "complete",
+      "sha256": "8f9c9a2e44fb449a195f9c7734f5ff96e45fd7de64b137373c559a2e9f7e4593",
+      "warnings": []
+    }
+  ],
+  "records": [
+    {
+      "knowledge_id": "KN-001",
+      "title": "Text-only control",
+      "category": "training",
+      "version": 1,
+      "status": "candidate",
+      "summary": "Circuit R7 remained idle.",
+      "body": "Circuit R7 remained idle for 20 s.",
+      "content_kind": "proposal",
+      "keywords": [
+        "maintenance",
+        "維護"
+      ],
+      "synonyms": [
+        "保養紀錄"
+      ],
+      "questions": [
+        "如何記錄設備異常？"
+      ],
+      "source_refs": [
+        {
+          "source_id": "SRC-001",
+          "locator": {
+            "kind": "page",
+            "value": "1"
+          }
+        }
+      ],
+      "relations": {
+        "up": [],
+        "related": [],
+        "replaces": []
+      },
+      "validity": {
+        "effective_from": null,
+        "effective_until": null
+      },
+      "legal": null,
+      "access": {
+        "classification": "P0",
+        "audiences": [
+          "training"
+        ],
+        "route": "cloud-approved"
+      },
+      "approval": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "evidence": null
+      },
+      "created_at": "2026-11-02T00:00:00+08:00",
+      "updated_at": "2026-11-02T00:00:00+08:00",
+      "figure_refs": []
+    }
+  ],
+  "figures": []
+}

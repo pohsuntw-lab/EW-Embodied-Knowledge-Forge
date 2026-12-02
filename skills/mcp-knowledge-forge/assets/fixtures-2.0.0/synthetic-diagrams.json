@@ -1,0 +1,649 @@
+{
+  "format": "ew-mcp-knowledge",
+  "schema_version": "2.0.0",
+  "knowledge_base_id": "demo-kb",
+  "sources": [
+    {
+      "source_id": "SRC-001",
+      "title": "Synthetic diagrams",
+      "filename": "synthetic-diagrams.pdf",
+      "media_type": "application/pdf",
+      "extraction_status": "complete",
+      "sha256": "9c737734526389add7e28d6e0b813b1d380c5f576fca152e920a8cd42d220968",
+      "warnings": []
+    }
+  ],
+  "records": [
+    {
+      "knowledge_id": "KN-001",
+      "title": "Synthetic visual evidence",
+      "category": "training",
+      "version": 1,
+      "status": "candidate",
+      "summary": "Illustrated QA source",
+      "body": "Inspection decision: Read meter. Within limit? Yes: Log reading. No: Notify operator. Link between zones: Field contains MTR-07 and EDC-01. Office contains Review desk. EDC-01 to Review desk is Read only. Schematic: A1, B1, C1 and D1. Voltage (V), Run, MTR-07. Source values: A -2.5 V, B 7.5 V, C 12 V. The second chart gives no numeric data table. Synthetic raster texture for unsupported classification.",
+      "content_kind": "proposal",
+      "keywords": [
+        "maintenance",
+        "維護"
+      ],
+      "synonyms": [
+        "保養紀錄"
+      ],
+      "questions": [
+        "如何記錄設備異常？"
+      ],
+      "source_refs": [
+        {
+          "source_id": "SRC-001",
+          "locator": {
+            "kind": "page",
+            "value": "1"
+          }
+        },
+        {
+          "source_id": "SRC-001",
+          "locator": {
+            "kind": "page",
+            "value": "2"
+          }
+        },
+        {
+          "source_id": "SRC-001",
+          "locator": {
+            "kind": "page",
+            "value": "3"
+          }
+        },
+        {
+          "source_id": "SRC-001",
+          "locator": {
+            "kind": "page",
+            "value": "4"
+          }
+        },
+        {
+          "source_id": "SRC-001",
+          "locator": {
+            "kind": "page",
+            "value": "5"
+          }
+        },
+        {
+          "source_id": "SRC-001",
+          "locator": {
+            "kind": "page",
+            "value": "6"
+          }
+        }
+      ],
+      "relations": {
+        "up": [],
+        "related": [],
+        "replaces": []
+      },
+      "validity": {
+        "effective_from": null,
+        "effective_until": null
+      },
+      "legal": null,
+      "access": {
+        "classification": "P0",
+        "audiences": [
+          "training"
+        ],
+        "route": "cloud-approved"
+      },
+      "approval": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "evidence": null
+      },
+      "created_at": "2026-11-02T00:00:00+08:00",
+      "updated_at": "2026-11-02T00:00:00+08:00",
+      "figure_refs": [
+        "FIG-001",
+        "FIG-002",
+        "FIG-003",
+        "FIG-004",
+        "FIG-005",
+        "FIG-006"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "figure_id": "FIG-001",
+      "type": "flowchart",
+      "status": "complete",
+      "title": "Inspection decision",
+      "description": "Source figure on page 1 of the synthetic QA document.",
+      "source_refs": [
+        {
+          "source_id": "SRC-001",
+          "locator": {
+            "kind": "page",
+            "value": "1"
+          }
+        }
+      ],
+      "source_region": null,
+      "warnings": [],
+      "drawing": {
+        "canvas": {
+          "width": 680,
+          "height": 290
+        },
+        "nodes": [
+          {
+            "node_id": "read",
+            "label": "Read meter",
+            "shape": "rectangle",
+            "box": {
+              "x": 35,
+              "y": 112,
+              "width": 112,
+              "height": 52
+            }
+          },
+          {
+            "node_id": "check",
+            "label": "Within limit?",
+            "shape": "diamond",
+            "box": {
+              "x": 230,
+              "y": 96,
+              "width": 145,
+              "height": 84
+            }
+          },
+          {
+            "node_id": "store",
+            "label": "Log reading",
+            "shape": "rectangle",
+            "box": {
+              "x": 510,
+              "y": 34,
+              "width": 112,
+              "height": 52
+            }
+          },
+          {
+            "node_id": "flag",
+            "label": "Notify operator",
+            "shape": "rectangle",
+            "box": {
+              "x": 510,
+              "y": 196,
+              "width": 112,
+              "height": 52
+            }
+          }
+        ],
+        "edges": [
+          {
+            "edge_id": "e1",
+            "source": {
+              "node_id": "read",
+              "x": 1,
+              "y": 0.5
+            },
+            "target": {
+              "node_id": "check",
+              "x": 0,
+              "y": 0.5
+            },
+            "waypoints": [],
+            "label": "",
+            "arrow": "end",
+            "style": "solid"
+          },
+          {
+            "edge_id": "e2",
+            "source": {
+              "node_id": "check",
+              "x": 1,
+              "y": 0.5
+            },
+            "target": {
+              "node_id": "store",
+              "x": 0,
+              "y": 0.5
+            },
+            "waypoints": [
+              {
+                "x": 430,
+                "y": 138
+              },
+              {
+                "x": 430,
+                "y": 60
+              }
+            ],
+            "label": "Yes",
+            "arrow": "end",
+            "style": "solid"
+          },
+          {
+            "edge_id": "e3",
+            "source": {
+              "node_id": "check",
+              "x": 0.5,
+              "y": 1
+            },
+            "target": {
+              "node_id": "flag",
+              "x": 0,
+              "y": 0.5
+            },
+            "waypoints": [
+              {
+                "x": 302.5,
+                "y": 222
+              }
+            ],
+            "label": "No",
+            "arrow": "end",
+            "style": "solid"
+          }
+        ],
+        "groups": []
+      },
+      "chart": null
+    },
+    {
+      "figure_id": "FIG-002",
+      "type": "architecture",
+      "status": "complete",
+      "title": "Link between zones",
+      "description": "Source figure on page 2 of the synthetic QA document.",
+      "source_refs": [
+        {
+          "source_id": "SRC-001",
+          "locator": {
+            "kind": "page",
+            "value": "2"
+          }
+        }
+      ],
+      "source_region": null,
+      "warnings": [],
+      "drawing": {
+        "canvas": {
+          "width": 680,
+          "height": 290
+        },
+        "nodes": [
+          {
+            "node_id": "meter",
+            "label": "MTR-07",
+            "shape": "rectangle",
+            "box": {
+              "x": 45,
+              "y": 100,
+              "width": 112,
+              "height": 52
+            }
+          },
+          {
+            "node_id": "edc",
+            "label": "EDC-01",
+            "shape": "rectangle",
+            "box": {
+              "x": 215,
+              "y": 100,
+              "width": 112,
+              "height": 52
+            }
+          },
+          {
+            "node_id": "review",
+            "label": "Review desk",
+            "shape": "rectangle",
+            "box": {
+              "x": 509,
+              "y": 100,
+              "width": 112,
+              "height": 52
+            }
+          }
+        ],
+        "edges": [
+          {
+            "edge_id": "e1",
+            "source": {
+              "node_id": "meter",
+              "x": 1,
+              "y": 0.5
+            },
+            "target": {
+              "node_id": "edc",
+              "x": 0,
+              "y": 0.5
+            },
+            "waypoints": [],
+            "label": "",
+            "arrow": "end",
+            "style": "solid"
+          },
+          {
+            "edge_id": "e2",
+            "source": {
+              "node_id": "edc",
+              "x": 1,
+              "y": 0.5
+            },
+            "target": {
+              "node_id": "review",
+              "x": 0,
+              "y": 0.5
+            },
+            "waypoints": [],
+            "label": "Read only",
+            "arrow": "end",
+            "style": "solid"
+          }
+        ],
+        "groups": [
+          {
+            "group_id": "field",
+            "label": "Field",
+            "box": {
+              "x": 20,
+              "y": 45,
+              "width": 335,
+              "height": 165
+            },
+            "node_ids": [
+              "meter",
+              "edc"
+            ]
+          },
+          {
+            "group_id": "office",
+            "label": "Office",
+            "box": {
+              "x": 483,
+              "y": 45,
+              "width": 172,
+              "height": 165
+            },
+            "node_ids": [
+              "review"
+            ]
+          }
+        ]
+      },
+      "chart": null
+    },
+    {
+      "figure_id": "FIG-003",
+      "type": "schematic",
+      "status": "partial",
+      "title": "Crossing and unreadable line end",
+      "description": "Source figure on page 3 of the synthetic QA document.",
+      "source_refs": [
+        {
+          "source_id": "SRC-001",
+          "locator": {
+            "kind": "page",
+            "value": "3"
+          }
+        }
+      ],
+      "source_region": null,
+      "warnings": [
+        "The lower dashed trace ends at an unreadable mark. Its target is unconfirmed and no edge represents it."
+      ],
+      "drawing": {
+        "canvas": {
+          "width": 680,
+          "height": 290
+        },
+        "nodes": [
+          {
+            "node_id": "a",
+            "label": "A1",
+            "shape": "rectangle",
+            "box": {
+              "x": 20,
+              "y": 105,
+              "width": 112,
+              "height": 52
+            }
+          },
+          {
+            "node_id": "b",
+            "label": "B1",
+            "shape": "rectangle",
+            "box": {
+              "x": 530,
+              "y": 105,
+              "width": 112,
+              "height": 52
+            }
+          },
+          {
+            "node_id": "c",
+            "label": "C1",
+            "shape": "rectangle",
+            "box": {
+              "x": 260,
+              "y": 12,
+              "width": 112,
+              "height": 52
+            }
+          },
+          {
+            "node_id": "d",
+            "label": "D1",
+            "shape": "rectangle",
+            "box": {
+              "x": 260,
+              "y": 205,
+              "width": 112,
+              "height": 52
+            }
+          }
+        ],
+        "edges": [
+          {
+            "edge_id": "e1",
+            "source": {
+              "node_id": "a",
+              "x": 1,
+              "y": 0.5
+            },
+            "target": {
+              "node_id": "b",
+              "x": 0,
+              "y": 0.5
+            },
+            "waypoints": [],
+            "label": "",
+            "arrow": "none",
+            "style": "solid"
+          },
+          {
+            "edge_id": "e2",
+            "source": {
+              "node_id": "c",
+              "x": 0.5,
+              "y": 1
+            },
+            "target": {
+              "node_id": "d",
+              "x": 0.5,
+              "y": 0
+            },
+            "waypoints": [],
+            "label": "",
+            "arrow": "none",
+            "style": "solid"
+          }
+        ],
+        "groups": []
+      },
+      "chart": null
+    },
+    {
+      "figure_id": "FIG-004",
+      "type": "chart",
+      "status": "complete",
+      "title": "Signed readings",
+      "description": "Source figure on page 4 of the synthetic QA document.",
+      "source_refs": [
+        {
+          "source_id": "SRC-001",
+          "locator": {
+            "kind": "page",
+            "value": "4"
+          }
+        }
+      ],
+      "source_region": null,
+      "warnings": [],
+      "drawing": null,
+      "chart": {
+        "mark": "bar",
+        "data_quality": "source_exact",
+        "x_axis": {
+          "label": "Run",
+          "unit": "",
+          "categories": [
+            "A",
+            "B",
+            "C"
+          ],
+          "minimum": null,
+          "maximum": null,
+          "ticks": []
+        },
+        "y_axis": {
+          "label": "Voltage",
+          "unit": "V",
+          "minimum": -5,
+          "maximum": 15,
+          "ticks": [
+            -5,
+            0,
+            5,
+            10,
+            15
+          ]
+        },
+        "series": [
+          {
+            "name": "MTR-07",
+            "points": [
+              {
+                "x": "A",
+                "y": -2.5
+              },
+              {
+                "x": "B",
+                "y": 7.5
+              },
+              {
+                "x": "C",
+                "y": 12
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "figure_id": "FIG-005",
+      "type": "chart",
+      "status": "partial",
+      "title": "Readings without data table",
+      "description": "Source figure on page 5 of the synthetic QA document.",
+      "source_refs": [
+        {
+          "source_id": "SRC-001",
+          "locator": {
+            "kind": "page",
+            "value": "5"
+          }
+        }
+      ],
+      "source_region": null,
+      "warnings": [
+        "Values are visually estimated from bar heights, with approximate resolution of 1 V."
+      ],
+      "drawing": null,
+      "chart": {
+        "mark": "bar",
+        "data_quality": "visually_estimated",
+        "x_axis": {
+          "label": "Run",
+          "unit": "",
+          "categories": [
+            "A",
+            "B",
+            "C"
+          ],
+          "minimum": null,
+          "maximum": null,
+          "ticks": []
+        },
+        "y_axis": {
+          "label": "Voltage",
+          "unit": "V",
+          "minimum": -5,
+          "maximum": 15,
+          "ticks": [
+            -5,
+            0,
+            5,
+            10,
+            15
+          ]
+        },
+        "series": [
+          {
+            "name": "MTR-07",
+            "points": [
+              {
+                "x": "A",
+                "y": -2
+              },
+              {
+                "x": "B",
+                "y": 8
+              },
+              {
+                "x": "C",
+                "y": 11
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "figure_id": "FIG-006",
+      "type": "unsupported",
+      "status": "unsupported",
+      "title": "Photograph substitute",
+      "description": "Source figure on page 6 of the synthetic QA document.",
+      "source_refs": [
+        {
+          "source_id": "SRC-001",
+          "locator": {
+            "kind": "page",
+            "value": "6"
+          }
+        }
+      ],
+      "source_region": null,
+      "warnings": [
+        "A synthetic raster texture represents the unsupported-photo case."
+      ],
+      "drawing": null,
+      "chart": null
+    }
+  ]
+}

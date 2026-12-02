@@ -46,5 +46,5 @@
   "license": "Proprietary",
   "name": "ew-obsidian-knowledge-forge",
   "skills": "./skills/",
-  "version": "0.7.2"
+  "version": "0.9.0"
 }
