@@ -9,7 +9,13 @@ const skill = fs.readFileSync(path.join(pluginRoot, "skills", "obsidian-knowledg
 const enterpriseSkill = fs.readFileSync(path.join(pluginRoot, "skills", "enterprise-secure-knowledge-forge", "SKILL.md"), "utf8");
 const tests = fs.readFileSync(path.join(root, "submission", "TEST_CASES.md"), "utf8");
 
-assert.equal(manifest.version, "0.7.2");
+assert.equal(manifest.version, "0.9.0");
+const portable = JSON.parse(fs.readFileSync(path.join(pluginRoot, "plugin.json"), "utf8"));
+assert.equal(portable.$schema, "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json");
+const { $schema, extensions, ...portableMetadata } = portable;
+const { interface: legacyInterface, skills: legacySkills, ...legacyMetadata } = manifest;
+assert.deepEqual(portableMetadata, legacyMetadata);
+assert.deepEqual(extensions, { "com.openai": { interface: legacyInterface } });
 assert.equal(manifest.interface.defaultPrompt.length, 3);
 assert.match(manifest.interface.defaultPrompt[0], /Obsidian/);
 assert.match(manifest.interface.defaultPrompt[1], /FORGE-CHECKPOINT/);
@@ -24,8 +30,8 @@ assert.ok(!Object.hasOwn(manifest, "mcpServers"));
 assert.ok(!fs.existsSync(path.join(pluginRoot, ".mcp.json")));
 assert.match(skill, /FORGE-CHECKPOINT\.md/);
 assert.match(skill, /Obsidian Vault ZIP/);
-assert.match(enterpriseSkill, /classify before content/i);
-assert.match(enterpriseSkill, /P3: local-only/);
+assert.match(enterpriseSkill, /supplied knowledge as private by default/i);
+assert.match(enterpriseSkill, /P3 and actual credentials require local/);
 assert.match(enterpriseSkill, /not endpoint DLP/i);
 assert.equal((tests.match(/^### P\d/gm) || []).length, 8);
 assert.equal((tests.match(/^### N\d/gm) || []).length, 7);

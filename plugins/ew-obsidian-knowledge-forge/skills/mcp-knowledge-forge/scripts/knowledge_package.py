@@ -8,6 +8,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import math
 from pathlib import Path
 import re
 import sys
@@ -15,6 +16,8 @@ import zipfile
 
 ASSETS = Path(__file__).resolve().parents[1] / 'assets'
 SCHEMA = ASSETS / 'knowledge.schema.json'
+VISUAL_SCHEMA = ASSETS / 'knowledge-2.0.0.schema.json'
+MAX_VISUAL_BYTES = 8 * 1024 * 1024
 
 
 def load_json(path):
@@ -38,7 +41,7 @@ def timestamp(value):
 def shape(value, schema, path, errors):
     supported = {'$schema', 'type', 'properties', 'required', 'additionalProperties',
                  'items', 'minItems', 'uniqueItems', 'minLength', 'pattern', 'enum',
-                 'const', 'format', 'minimum'}
+                 'const', 'format', 'minimum', 'maximum', 'maxItems', 'maxLength', 'oneOf'}
     unknown = set(schema) - supported
     if unknown:
         errors.append(f'{path}: unsupported schema keywords {sorted(unknown)}')
@@ -47,7 +50,8 @@ def shape(value, schema, path, errors):
     types = [types] if isinstance(types, str) else types
     checks = {'object': lambda x: isinstance(x, dict), 'array': lambda x: isinstance(x, list),
               'string': lambda x: isinstance(x, str), 'null': lambda x: x is None,
-              'integer': lambda x: type(x) is int}
+              'integer': lambda x: type(x) is int,
+              'number': lambda x: type(x) is int or type(x) is float and math.isfinite(x)}
     if types and not any(checks[t](value) for t in types):
         errors.append(f'{path}: expected {types}')
         return
@@ -55,6 +59,14 @@ def shape(value, schema, path, errors):
         errors.append(f'{path}: incorrect contract value')
     if 'enum' in schema and value not in schema['enum']:
         errors.append(f'{path}: unsupported value')
+    if 'oneOf' in schema:
+        matches = 0
+        for option in schema['oneOf']:
+            option_errors = []
+            shape(value, option, path, option_errors)
+            matches += not option_errors
+        if matches != 1:
+            errors.append(f'{path}: must match exactly one figure type')
     if isinstance(value, dict):
         for key in schema.get('required', []):
             if key not in value:
@@ -68,6 +80,8 @@ def shape(value, schema, path, errors):
     if isinstance(value, list):
         if len(value) < schema.get('minItems', 0):
             errors.append(f'{path}: too few items')
+        if 'maxItems' in schema and len(value) > schema['maxItems']:
+            errors.append(f'{path}: too many items')
         if schema.get('uniqueItems') and len({json.dumps(x, sort_keys=True, ensure_ascii=False) for x in value}) != len(value):
             errors.append(f'{path}: duplicate items')
         for i, item in enumerate(value):
@@ -75,6 +89,8 @@ def shape(value, schema, path, errors):
     if isinstance(value, str):
         if 'minLength' in schema and (len(value) < schema['minLength'] or not value.strip()):
             errors.append(f'{path}: blank text')
+        if 'maxLength' in schema and len(value) > schema['maxLength']:
+            errors.append(f'{path}: text exceeds length limit')
         if 'pattern' in schema and not re.search(schema['pattern'], value):
             errors.append(f'{path}: invalid pattern')
         try:
@@ -86,13 +102,17 @@ def shape(value, schema, path, errors):
                 timestamp(value)
         except ValueError:
             errors.append(f'{path}: invalid {schema["format"]}')
-    if type(value) is int and value < schema.get('minimum', value):
-        errors.append(f'{path}: below minimum')
+    if type(value) in (int, float):
+        if value < schema.get('minimum', value):
+            errors.append(f'{path}: below minimum')
+        if value > schema.get('maximum', value):
+            errors.append(f'{path}: above maximum')
 
 
 def validate(data):
     errors, warnings = [], []
-    shape(data, load_json(SCHEMA), '$', errors)
+    visual = isinstance(data, dict) and data.get('schema_version') == '2.0.0'
+    shape(data, load_json(VISUAL_SCHEMA if visual else SCHEMA), '$', errors)
     if errors:
         return {'valid': False, 'errors': errors, 'warnings': warnings, 'record_count': 0, 'index_count': 0}
     sources, records = {}, {}
@@ -179,8 +199,17 @@ def validate(data):
                     stack.append((node, True))
                     stack.extend((n, False) for n in records[node]['relations'][relation])
     eligible = [r for r in records.values() if r['status'] == 'approved']
+    visual_report = {}
+    if visual:
+        from visual_validation import validate_figures
+
+        visual_report = validate_figures(data, sources, records, errors, warnings)
+        encoded_size = len(encode(data)) if not errors else 0
+        if encoded_size > MAX_VISUAL_BYTES:
+            errors.append('2.0.0 knowledge exceeds the 8 MiB size limit')
     return {'valid': not errors, 'errors': errors, 'warnings': warnings,
-            'record_count': len(data['records']), 'index_count': len(eligible) if not errors else 0}
+            'record_count': len(data['records']), 'index_count': len(eligible) if not errors else 0,
+            **visual_report}
 
 
 def encode(data):
@@ -189,6 +218,8 @@ def encode(data):
 
 def build(source, output, review_dir=None):
     data = load_json(source)
+    if isinstance(data, dict) and data.get('schema_version') == '2.0.0':
+        raise ValueError('2.0.0 uses export, which delivers a single JSON')
     report = validate(data)
     if not report['valid']:
         raise ValueError(json.dumps(report, ensure_ascii=False))
@@ -227,20 +258,53 @@ def build(source, output, review_dir=None):
     return report
 
 
+def validate_file(path, *, visual_only=False):
+    # Read only enough to reject excessively large visual payloads before JSON parsing.
+    # Existing CLI validation of large legacy packages must continue to work.
+    if visual_only and Path(path).stat().st_size > MAX_VISUAL_BYTES:
+        raise ValueError('2.0.0 input exceeds the 8 MiB size limit')
+    data = load_json(path)
+    visual = isinstance(data, dict) and data.get('schema_version') == '2.0.0'
+    if visual_only and not visual:
+        raise ValueError('2.0.0 knowledge required')
+    if visual and Path(path).stat().st_size > MAX_VISUAL_BYTES:
+        raise ValueError('2.0.0 input exceeds the 8 MiB size limit')
+    return data, validate(data)
+
+
+def export(source, output_dir):
+    data, report = validate_file(source, visual_only=True)
+    if not report['valid']:
+        raise ValueError(json.dumps(report, ensure_ascii=False))
+    output_dir = Path(output_dir)
+    filename = data['sources'][0]['filename']
+    output = output_dir / (Path(filename).stem + '.json')
+    output_dir.mkdir(parents=True, exist_ok=True)
+    content = encode(data)
+    with output.open('xb') as handle:
+        handle.write(content)
+    return {**report, 'output': str(output)}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['validate', 'build'])
+    parser.add_argument('command', choices=['validate', 'build', 'export'])
     parser.add_argument('input', type=Path)
     parser.add_argument('--output', type=Path)
     parser.add_argument('--review-dir', type=Path)
+    parser.add_argument('--output-dir', type=Path)
     args = parser.parse_args()
     try:
         if args.command == 'build':
             if args.output is None:
                 parser.error('build requires --output')
             report = build(args.input, args.output, args.review_dir)
+        elif args.command == 'export':
+            if args.output_dir is None:
+                parser.error('export requires --output-dir')
+            report = export(args.input, args.output_dir)
         else:
-            report = validate(load_json(args.input))
+            _, report = validate_file(args.input)
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return 0 if report['valid'] else 1
     except (ValueError, OSError, zipfile.BadZipFile) as exc:

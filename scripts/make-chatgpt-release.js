@@ -12,7 +12,7 @@ if (fs.existsSync(output)) fs.unlinkSync(output);
 for (const policy of ["PRIVACY.md", "TERMS.md", "SUPPORT.md"]) {
   fs.copyFileSync(path.join(root, policy), path.join(pluginRoot, policy));
 }
-execFileSync("zip", ["-q", "-r", "-9", output, ".codex-plugin", "assets", "skills", "PRIVACY.md", "TERMS.md", "SUPPORT.md", "-x", "*/__pycache__/*", "*.pyc"], {
+execFileSync("zip", ["-q", "-r", "-9", output, "plugin.json", ".codex-plugin", "assets", "skills", "PRIVACY.md", "TERMS.md", "SUPPORT.md", "-x", "*/__pycache__/*", "*.pyc"], {
   cwd: pluginRoot,
   stdio: "inherit",
 });

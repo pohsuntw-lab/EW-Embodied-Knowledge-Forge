@@ -125,3 +125,7 @@ ChatGPT 是知識鍛造場；Obsidian 是使用者本機的知識倉庫與知識
 The Embodied Worker name, elephant mark, and supplied artwork are trademarks or proprietary brand assets of Embodied Worker Co., Ltd. Their inclusion does not grant reuse rights.
 
 Embodied Worker 名稱、金色大象圖樣及提供的商標素材，均為具象職人股份有限公司的商標或專有品牌資產；收錄於本專案不代表授權第三方使用。
+
+## MCP 圖文知識 2.0.0
+
+要求重繪流程圖、架構圖、示意／接線圖或統計圖時，使用 2.0.0 單檔 JSON。保留來源、文字和審核資訊，圖形使用受驗證的結構資料，由固定 renderer 產生 PNG。原有純文字 MCP 1.0.0 和 Obsidian ZIP 繼續提供。詳見 [Schema、驗證與回滾](RELEASE_NOTES_v0.9.0.md)。
